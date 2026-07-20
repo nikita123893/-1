@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Тир-лист с фото</title>
+
+<style>
+
+body {
+    background:#222;
+    color:white;
+    text-align:center;
+    font-family:"Comic Sans MS", cursive;
+}
+
+
+button {
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4444;
+    color:white;
+    cursor:pointer;
+}
+
+
+.tier {
+    width:80%;
+    min-height:100px;
+    margin:20px auto;
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    border-radius:15px;
+    padding:10px;
+}
+
+
+.S {
+    background:#ff5555;
+}
+
+.A {
+    background:#ffaa00;
+}
+
+.B {
+    background:#55cc55;
+}
+
+.C {
+    background:#5599ff;
+}
+
+
+.photo {
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:10px;
+    cursor:grab;
+}
+
+
+#photos {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h1>⭐ Мой Тир-лист ⭐</h1>
+
+
+<button onclick="exitPage()">
+🚪 Выход
+</button>
+
+
+<br><br>
+
+
+<input type="file" id="upload" accept="image/*">
+
+
+<h2>S</h2>
+<div class="tier S" 
+ondrop="drop(event)" 
+ondragover="allowDrop(event)">
+</div>
+
+
+<h2>A</h2>
+<div class="tier A"
+ondrop="drop(event)"
+ondragover="allowDrop(event)">
+</div>
+
+
+<h2>B</h2>
+<div class="tier B"
+ondrop="drop(event)"
+ondragover="allowDrop(event)">
+</div>
+
+
+<h2>C</h2>
+<div class="tier C"
+ondrop="drop(event)"
+dragover="allowDrop(event)">
+</div>
+
+
+
+<h2>Мои фотографии</h2>
+
+<div id="photos"></div>
+
+
+
+<script>
+
+
+let upload=document.getElementById("upload");
+
+let photos=document.getElementById("photos");
+
+
+
+// загрузка фото
+
+
+upload.addEventListener("change",function(){
+
+
+let file=this.files[0];
+
+
+if(file){
+
+
+let img=document.createElement("img");
+
+
+img.src=URL.createObjectURL(file);
+
+
+img.className="photo";
+
+
+img.draggable=true;
+
+
+img.ondragstart=function(event){
+
+event.dataTransfer.setData(
+"image",
+img.src
+);
+
+};
+
+
+photos.appendChild(img);
+
+
+}
+
+
+});
+
+
+
+
+// разрешить перенос
+
+
+function allowDrop(event){
+
+event.preventDefault();
+
+}
+
+
+
+// вставка в тир-лист
+
+
+function drop(event){
+
+event.preventDefault();
+
+
+let src=event.dataTransfer.getData("image");
+
+
+if(src){
+
+
+event.target.innerHTML +=
+"<img class='photo' src='"+src+"'>";
+
+
+}
+
+
+}
+
+
+
+// выход
+
+
+function exitPage(){
+
+window.location.href="index.html";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

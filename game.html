@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Побег утёнка</title>
+
+<style>
+
+body {
+ text-align:center;
+ background:#75d66b;
+ font-family:"Comic Sans MS";
+}
+
+#game {
+ width:900px;
+ height:350px;
+ margin:auto;
+ background:#4caf50;
+ border:5px solid green;
+ position:relative;
+ overflow:hidden;
+}
+
+#duck {
+ position:absolute;
+ left:100px;
+ bottom:30px;
+ font-size:60px;
+}
+
+#hunter {
+ position:absolute;
+ right:50px;
+ bottom:30px;
+ font-size:60px;
+}
+
+#info {
+ font-size:25px;
+}
+
+button {
+ margin-top:20px;
+ padding:12px 30px;
+ font-size:20px;
+ border-radius:20px;
+ border:none;
+ background:#ffcc00;
+ cursor:pointer;
+}
+
+.jump {
+ animation:jump 0.6s;
+}
+
+@keyframes jump {
+ 50% {
+  bottom:150px;
+ }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h1>🦆 Побег утёнка</h1>
+
+<p id="info">
+⬅️➡️ движение | ⬆️⬇️ вверх/вниз | SPACE прыжок
+</p>
+
+<div id="game">
+
+<div id="duck">🦆</div>
+
+<div id="hunter">🏹</div>
+
+</div>
+
+<button onclick="exitGame()">🚪 Выход</button>
+
+
+<script>
+
+let duck=document.getElementById("duck");
+let hunter=document.getElementById("hunter");
+
+
+let x=100;
+let y=30;
+
+let hunterX=50;
+
+let alive=true;
+
+
+
+// управление
+
+document.addEventListener("keydown",function(e){
+
+
+if(!alive) return;
+
+
+// вправо
+
+if(e.key=="ArrowRight"){
+
+x+=20;
+
+duck.style.left=x+"px";
+
+}
+
+
+// влево
+
+if(e.key=="ArrowLeft"){
+
+x-=20;
+
+duck.style.left=x+"px";
+
+}
+
+
+// вверх
+
+if(e.key=="ArrowUp"){
+
+y+=20;
+
+
+if(y>250){
+
+y=250;
+
+}
+
+
+duck.style.bottom=y+"px";
+
+}
+
+
+// вниз
+
+if(e.key=="ArrowDown"){
+
+y-=20;
+
+
+if(y<30){
+
+y=30;
+
+}
+
+
+duck.style.bottom=y+"px";
+
+}
+
+
+
+// прыжок
+
+if(e.code=="Space"){
+
+duck.classList.add("jump");
+
+
+setTimeout(()=>{
+
+duck.classList.remove("jump");
+
+},600);
+
+}
+
+
+});
+
+
+
+
+// сброс игры
+
+function restartGame(){
+
+
+x=100;
+y=30;
+hunterX=50;
+
+
+duck.style.left="100px";
+
+duck.style.bottom="30px";
+
+hunter.style.right="50px";
+
+
+alive=true;
+
+
+runHunter();
+
+
+}
+
+
+
+
+
+// выход
+
+function exitGame(){
+
+window.location.href="index.html";
+
+}
+
+
+
+
+
+// движение охотника
+
+function runHunter(){
+
+
+if(!alive) return;
+
+
+hunterX+=5;
+
+
+hunter.style.right=hunterX+"px";
+
+
+
+// проверка столкновения
+
+
+let duckPos=duck.getBoundingClientRect();
+
+let hunterPos=hunter.getBoundingClientRect();
+
+
+
+if(
+
+duckPos.left < hunterPos.right &&
+
+duckPos.right > hunterPos.left &&
+
+duckPos.bottom > hunterPos.top
+
+){
+
+
+alert("🏹 Охотник поймал утёнка! Всё начинается заново!");
+
+restartGame();
+
+return;
+
+}
+
+
+
+
+// победа
+
+
+if(hunterX>850){
+
+
+alert("🎉 Утёнок спасся!");
+
+
+restartGame();
+
+return;
+
+}
+
+
+
+requestAnimationFrame(runHunter);
+
+
+}
+
+
+
+runHunter();
+
+
+
+</script>
+
+
+</body>
+</html>

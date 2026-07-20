@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фанаты Утёнка Арчи</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Привет, фанаты Утёнка Арчи!</h1>
+<p>Добро пожаловать на мой сайт!</p>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Фан-арт Утёнка Арчи</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>🎨 Фан-арт</h2>
+<p>Загрузите свой рисунок или фотографию.</p>
+
+<input type="file" id="photo" accept="image/*">
+<button onclick="addPhoto()">Добавить фан-арт</button>
+
+<div id="gallery"></div>
+
+<script>
+function addPhoto() {
+    const file = document.getElementById("photo").files[0];
+
+    if (!file) {
+        alert("Выберите фотографию!");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.style.width = "250px";
+        img.style.margin = "10px";
+        img.style.borderRadius = "10px";
+        img.style.border = "3px solid orange";
+
+        document.getElementById("gallery").appendChild(img);
+    };
+
+    reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>
+<div class="fan-art">
+  <img src="fanart.jpg" alt="Fan Art" id="fanArtImage">
+
+  <button class="delete-btn" onclick="deleteFanArt()">
+    Удалить фан-арт
+  </button>
+</div>
+
+<script>
+function deleteFanArt() {
+  const image = document.getElementById("fanArtImage");
+
+  if (confirm("Удалить этот фан-арт?")) {
+    image.remove();
+  }
+}
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Фан-арты</h1>
+
+<div id="gallery"></div>
+
+<script>
+fetch("fanarts.json")
+  .then(response => response.json())
+  .then(arts => {
+    const gallery = document.getElementById("gallery");
+
+    arts.forEach(art => {
+      gallery.innerHTML += 
+        <div class="card">
+          <img src="${art.image}" alt="Фан-арт">
+          <p>${art.name}</p>
+        </div>
+      ;
+    });
+  });
+</script>
+
+</body>
+</html>
+<button onclick="startBirthday()">🎉 Нажми сюда 🎉</button>
+
+<div id="birthdayText">
+  🦆 С днём рождения,<br>
+  Утёнок Арчи!<br>
+  🎂 2 года 🎂
+</div>
+
+<div id="confetti"></div>
+
+<script>
+function startBirthday() {
+  document.getElementById("birthdayText").style.display = "block";
+
+  for (let i = 0; i < 100; i++) {
+    let piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    piece.innerHTML = "🎉";
+    document.getElementById("confetti").appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    }, 5000);
+  }
+}
+</script>
+<button class="channel-btn" onclick="openChannel()">
+  📺 Наш канал
+</button>
+
+<script>
+function openChannel() {
+  window.open(
+    "https://youtube.com/channel/UCEQ2hnpqGJg6YCSJ4i6Vccw?si=ukzZ5c_jWbXgijVV",
+    "_blank"
+  );
+}
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Утёнок Арчи</title>
+<style>
+body {
+  text-align:center;
+  background:#87ceeb;
+  font-family:"Comic Sans MS";
+}
+
+button {
+  margin-top:100px;
+  padding:20px 50px;
+  font-size:30px;
+  border:none;
+  border-radius:30px;
+  background:#ffd700;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🦆 Утёнок Арчи</h1>
+<h2>Спаси утёнка от охотника!</h2>
+
+<a href="game.html">
+<button>🎮 Играть</button>
+</a>
+
+</body>
+</html>
+<button onclick="openTierList()">
+⭐ Сделать тир-лист
+</button>
+
+<script>
+function openTierList(){
+  window.location.href="tierlist.html";
+}
+</script>
+</html>
